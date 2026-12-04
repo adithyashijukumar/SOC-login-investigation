@@ -1,0 +1,58 @@
+# SOC Project 01 — Suspicious Login Investigation
+
+## 1. Incident Overview
+- Incident ID: INC-001
+- Date: 04/12/2026
+- Environment: Windows 11
+- Tool: Windows Event Viewer
+- Severity: Low
+- Classification: Authorized security simulation
+
+## 2. Objective
+Investigate a failed login attempt, determine its origin and assess whether it represents a potential security threat.
+
+## 3. Investigation Process
+- Simulated an unsuccessful login attempt.
+- Examined Windows Security logs.
+- Filtered logs using Event IDs 4625 and 4624.
+- Analyzed authentication failure information.
+- Investigated the source IP address.
+- Correlated failed and successful login events.
+
+## 4. Evidence Collected
+
+**Failed login:**
+- Event ID: 4625
+- Time: 11:24:42
+- Source IP: 127.0.0.1
+- Status: 0xC000006D
+- Sub Status: 0xC0000380
+- Caller Process: svchost.exe
+
+**Successful login:**
+- Event ID: 4624
+- Time: 11:24:48
+- Logon Type: 11 (Cached Interactive)
+- Account Domain: Microsoft Account
+
+## 5. Analysis
+The failed login originated from the local computer, as indicated by the loopback IP address 127.0.0.1.
+
+A successful login was recorded six seconds later. The sequence is consistent with the authorized login simulation. However, the failed event did not identify the target account, preventing definitive account-level correlation.
+
+## 6. Conclusion
+The investigated activity is consistent with benign simulated authentication activity. No evidence of external unauthorized access was identified within the examined events.
+
+## 7. Recommended Action
+- No escalation required for the simulated event.
+- Continue monitoring authentication activity.
+- Investigate unexpected repeated login failures.
+
+## 8. Skills Demonstrated
+- Windows Security log analysis
+- Event filtering
+- Event correlation
+- IP address analysis
+- Evidence collection
+- Security incident classification
+- Incident reporting
